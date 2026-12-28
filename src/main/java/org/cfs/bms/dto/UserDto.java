@@ -1,22 +1,22 @@
 package org.cfs.bms.dto;
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.cglib.core.Local;
-import tools.jackson.databind.ext.javatime.deser.LocalTimeDeserializer;
 
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class BookingDto {
+public class UserDto {
 
     private Long id;
-    private String bookingNumber;
-    private LocalDateTime bookingTime;
-    private
+    private String name;
+    private  String email;
+    private  String phoneNumber;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)  // accepted in requests, never sent back
+    private String password;
 }

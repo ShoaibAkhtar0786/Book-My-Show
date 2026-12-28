@@ -4,19 +4,21 @@ package org.cfs.bms.dto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.cglib.core.Local;
-import tools.jackson.databind.ext.javatime.deser.LocalTimeDeserializer;
 
 import java.time.LocalDateTime;
-import java.time.LocalTime;
+import java.util.List;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class BookingDto {
+public class ShowDto {
 
     private Long id;
-    private String bookingNumber;
-    private LocalDateTime bookingTime;
-    private
+
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
+    private MovieDto movie;
+    private ScreenDto screen;
+
+    private List<ShowSeatDto> availableSeats;
 }

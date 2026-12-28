@@ -1,21 +1,19 @@
 package org.cfs.bms.repository;
 
-import org.cfs.bms.model.Screen;
 import org.cfs.bms.model.Show;
+import org.cfs.bms.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Locale;
+import java.util.Optional;
 
-public interface ShowRepository extends JpaRepository<Show,Long> {
+public interface UserRepository extends JpaRepository<User,Long> {
 
-    List<Show> findMovieId(Long movieId);
+    Optional<User> findByEmail(String  email);
 
-    List<Show> findByScreenId(Long screenId);
-
-    List<Show> findByStartTimeBetween(LocalDateTime start,LocalDateTime end);
-
-
-
+    Boolean existsByEmail(String email);
 }
+
+
+

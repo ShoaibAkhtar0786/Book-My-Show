@@ -1,21 +1,19 @@
 package org.cfs.bms.repository;
 
 import org.cfs.bms.model.Booking;
-import org.hibernate.boot.models.JpaAnnotations;
+import org.cfs.bms.model.Movie;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.w3c.dom.ls.LSInput;
 
-import java.awt.print.Book;
 import java.util.List;
 import java.util.Optional;
 
-public interface BookingRepository extends JpaRepository<BookingRepository,Long> {
+public interface MovieRepository extends JpaRepository<Movie,Long> {
 
-    List<Booking> findByUserId(Long userId);
+    List<Movie> findByLanguage(String language);
 
-    Optional<Booking> findByBookingNumber(String bookingNumber);
+    List<Movie> findByGenre(String genre);
 
-    List<Booking> findByShowId(Long id);
+    List<Movie> findByTitleContaining(String title);
 
 
 }
